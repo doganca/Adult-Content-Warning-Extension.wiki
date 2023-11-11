@@ -35,59 +35,59 @@ This section explains the current version of the code for the Adult Content Warn
 The `content.js` script is the core of the extension. Here's a breakdown of its functionality:
 
 ```javascript
-`// Listen for the DOMContentLoaded event, which fires when the page is fully loaded`
-`document.addEventListener('DOMContentLoaded', function () {`
-    `// Query for the RTA meta tag`
-    `var isAdultContent = document.querySelector("meta[name='rating']");`
+// Listen for the DOMContentLoaded event, which fires when the page is fully loaded
+document.addEventListener('DOMContentLoaded', function () {
+    // Query for the RTA meta tag
+    var isAdultContent = document.querySelector("meta[name='rating']");
 
-    `// Check if the RTA meta tag exists and its content value`
-    `if (isAdultContent && isAdultContent.content === 'RTA-5042-1996-1400-1577-RTA') {`
-        `// Change the background color to black`
-        `document.body.style.backgroundColor = 'black';`
+    // Check if the RTA meta tag exists and its content value
+    if (isAdultContent && isAdultContent.content === 'RTA-5042-1996-1400-1577-RTA') {
+        // Change the background color to black
+        document.body.style.backgroundColor = 'black';
 
-        `// Create an overlay div element`
-        `var overlay = document.createElement('div');`
-        `overlay.style.position = 'fixed';`
-        `overlay.style.top = '0';`
-        `overlay.style.left = '0';`
-        `overlay.style.height = '100%';`
-        `overlay.style.width = '100%';`
-        `overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';`
-        `overlay.style.zIndex = '1000';`
-        `overlay.style.display = 'flex';`
-        `overlay.style.justifyContent = 'center';`
-        `overlay.style.alignItems = 'center';`
-        `document.body.appendChild(overlay);`
+        // Create an overlay div element
+        var overlay = document.createElement('div');
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.height = '100%';
+        overlay.style.width = '100%';
+        overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+        overlay.style.zIndex = '1000';
+        overlay.style.display = 'flex';
+        overlay.style.justifyContent = 'center';
+        overlay.style.alignItems = 'center';
+        document.body.appendChild(overlay);
 
-        `// Create a div for the warning message`
-        `var warningMessage = document.createElement('div');`
-        `warningMessage.innerText = 'This site contains adult content. Do you wish to proceed?';`
-        `warningMessage.style.color = 'white';`
-        `warningMessage.style.fontSize = '30px';`
-        `warningMessage.style.textAlign = 'center';`
-        `warningMessage.style.marginBottom = '20px';`
-        `overlay.appendChild(warningMessage);`
+        // Create a div for the warning message
+        var warningMessage = document.createElement('div');
+        warningMessage.innerText = 'This site contains adult content. Do you wish to proceed?';
+        warningMessage.style.color = 'white';
+        warningMessage.style.fontSize = '30px';
+        warningMessage.style.textAlign = 'center';
+        warningMessage.style.marginBottom = '20px';
+        overlay.appendChild(warningMessage);
 
-        `// Create 'Yes' button`
-        `var yesButton = document.createElement('button');`
-        `yesButton.innerText = 'Yes';`
-        `yesButton.style.fontSize = '20px';`
-        `yesButton.style.marginRight = '10px';`
-        `yesButton.onclick = function () {`
-            `overlay.style.display = 'none'; // Hide overlay on click`
-        `};`
-        `overlay.appendChild(yesButton);`
+        // Create 'Yes' button
+        var yesButton = document.createElement('button');
+        yesButton.innerText = 'Yes';
+        yesButton.style.fontSize = '20px';
+        yesButton.style.marginRight = '10px';
+        yesButton.onclick = function () {
+            overlay.style.display = 'none'; // Hide overlay on click
+        };
+        overlay.appendChild(yesButton);
 
-        `// Create 'No' button`
-        `var noButton = document.createElement('button');`
-        `noButton.innerText = 'No';`
-        `noButton.style.fontSize = '20px';`
-        `noButton.onclick = function () {`
-            `window.location.href = 'https://www.google.com'; // Redirect to Google on click`
-        `};`
-        `overlay.appendChild(noButton);`
-    `}`
-`});`
+        // Create 'No' button
+        var noButton = document.createElement('button');
+        noButton.innerText = 'No';
+        noButton.style.fontSize = '20px';
+        noButton.onclick = function () {
+            window.location.href = 'https://www.google.com'; // Redirect to Google on click
+        };
+        overlay.appendChild(noButton);
+    }
+});
 
 ## Key Points:
 * Event Listener: The script waits until the DOM is fully loaded before running.
@@ -106,7 +106,7 @@ Remember, this is just the starting point. The goal is to develop this extension
 
 ### Current Limitations
 
-- **Non-RTA Tagged Sites**: The extension may not detect adult content on sites without the RTA meta tag, such as !!🔞 [noodlemagazine.com](https://noodlemagazine.com/new-video) and 🔞!! [xdosse.com](https://xdosse.com/)
+- **Non-RTA Tagged Sites**: The extension may not detect adult content on sites without the RTA meta tag, such as !!🔞 [noodlemagazine.com](https://noodlemagazine.com) and 🔞!! [xdosse.com](https://xdosse.com)
 - **Reliance on Meta Tags**: Currently, detection is based solely on the presence of meta tags.
 
 ### Planned Improvements

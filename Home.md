@@ -34,7 +34,8 @@ This section explains the current version of the code for the Adult Content Warn
 
 The `content.js` script is the core of the extension. Here's a breakdown of its functionality:
 
-```javascript
+
+``javascript
 // Listen for the DOMContentLoaded event, which fires when the page is fully loaded
 document.addEventListener('DOMContentLoaded', function () {
     // Query for the RTA meta tag
@@ -88,6 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
         overlay.appendChild(noButton);
     }
 });
+...
 
 ## Key Points:
 * Event Listener: The script waits until the DOM is fully loaded before running.
